@@ -51,6 +51,21 @@ class PortfolioTests(unittest.TestCase):
         self.assertFalse((self.out / 'owner.mjs').exists())
         self.assertEqual((self.out / 'portfolio.js').read_bytes(), (SITE / 'portfolio.js').read_bytes())
 
+    def test_asset_urls_change_when_styles_change(self):
+        site = self.out.parent / 'site'
+        site.mkdir()
+        for name in ('index.html', 'portfolio.css', 'portfolio.js'):
+            (site / name).write_bytes((SITE / name).read_bytes())
+        build(self.data, self.out, site=site)
+        first = Elements(self.read()).attrs('link')[0]['href']
+        self.assertRegex(first, r'^portfolio\.css\?v=[0-9a-f]{12}$')
+        detail = Elements(self.read('projects/new-project/index.html')).attrs('link')[0]['href']
+        self.assertEqual(detail, '../../' + first)
+        with (site / 'portfolio.css').open('a', encoding='utf-8') as css:
+            css.write('\n/* updated layout */\n')
+        build(self.data, self.out, site=site)
+        self.assertNotEqual(first, Elements(self.read()).attrs('link')[0]['href'])
+
     def test_detail_and_text_fields(self):
         self.data.update(skills=['HTML'], experience=[{'title': '경력'}],
                          archive=[{'title': '예전 소개', 'text': '<script>example</script>'}])
@@ -64,7 +79,7 @@ class PortfolioTests(unittest.TestCase):
             page = file.read_text(encoding='utf-8')
             for legacy in ('id="archive"', '#archive"', '예전 소개', 'example</script>', 'example&lt;/script&gt;'):
                 self.assertNotIn(legacy, page, str(file))
-        self.assertEqual([s.get('src') for s in Elements(html).attrs('script')], ['portfolio.js'])
+        self.assertRegex(Elements(html).attrs('script')[0]['src'], r'^portfolio\.js\?v=[0-9a-f]{12}$')
         self.assertNotIn('id="photos"', profile)
         detail = self.read('projects/new-project/index.html')
         self.assertIn('상세 내용', detail)

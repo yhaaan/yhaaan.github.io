@@ -1,5 +1,6 @@
 """Build a static portfolio. Requires only Python 3.10+."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -216,6 +217,9 @@ class Portfolio:
             raise ValueError('지원하지 않는 화면 문구입니다.')
         self.labels = {k: text(overrides, k) or v for k, v in LABELS.items()}
         self.template = Template((site / 'index.html').read_text(encoding='utf-8'))
+        self.asset_version = hashlib.sha256(
+            (site / 'portfolio.css').read_bytes() + (site / 'portfolio.js').read_bytes()
+        ).hexdigest()[:12]
         self.profile = data['profile']
         self.name = text(self.profile, 'name', True)
 
@@ -267,6 +271,7 @@ class Portfolio:
         loader = (f'<script defer src="{root}owner-init.js" data-api="{escape(self.api)}"></script>' if self.api else '')
         result = self.template.substitute(
             title=escape(title), description=escape(description), root=root, owner_loader=loader,
+            asset_version=self.asset_version,
             theme='detail-page' if root else 'index-page', home=home, nav=nav, skip=self.label('skip'),
             brand=span('profile', 0, brand_key, text(self.profile, brand_key)), content=body,
             name=span('profile', 0, 'name', self.name), footer=self.label('footer'), top=self.label('top'))
