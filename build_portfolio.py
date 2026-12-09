@@ -127,13 +127,12 @@ def https_url(value, label, video=False):
     return value
 
 
-def link_buttons(row, links, stretch=False):
+def link_buttons(row, links):
     # Round icon buttons: a play triangle for a playable build, the GitHub mark for source code.
     out = ''
-    for n, (kind, href) in enumerate(links):
+    for kind, href in links:
         name = LINK_KINDS[kind][0]
-        css = 'link-btn stretch' if stretch and n == 0 else 'link-btn'
-        out += (f'<a class="{css}" data-link="{kind}" href="{escape(href)}" target="_blank" rel="noopener" '
+        out += (f'<a class="link-btn" data-link="{kind}" href="{escape(href)}" target="_blank" rel="noopener" '
                 f'title="{name}"><span class="link-icon" aria-hidden="true">{LINK_KINDS[kind][1]}</span>'
                 f'<span class="sr-only">{escape(text(row, "title"))} {name}</span></a>')
     return out
@@ -455,7 +454,7 @@ class Portfolio:
 
         # Editor-enabled builds also carry the alternate card details. Shelf-scoped
         # styles present the correct variant immediately when a work changes lists.
-        large = tier == '1' or self.api
+        large = tier in ('1', '2') or self.api
         rich = tier != '0' or self.api
         cover, cover_key = first_image(row)
         pic = self.image({'image': cover}, '', '', 'projects', i, cover_key) if large and cover else ''
@@ -480,20 +479,20 @@ class Portfolio:
         # Keep the card's green line focused on the prize; event data stays in the editor.
         if rich and text(row, 'award'):
             info.append(f'<strong class="award">{e("award")}</strong>')
-        # Featured works open their detail page; the rest open their playable build
-        # or source directly, and stay unlinked until the owner adds either one.
+        # Every work opens its own detail page; external actions remain independent.
         attrs = f'class="tile tone-{i % 4}" data-record="projects" data-index="{i}"'
         # The play link and the GitHub link each get their own round button on every card.
         links = [(kind, https_url(row.get(key), LINK_KINDS[kind][0] + ' 링크'))
                  for kind, key in (('play', 'url'), ('source', 'source'))]
         links = [(kind, href) for kind, href in links if href]
-        buttons = card_links = ''
+        buttons = card_links = detail_link = ''
         if tier == '0':
-            # Other works have no detail page: the first link also covers the whole block.
+            # A separate stretched link covers the row without nesting external links.
             tag = 'div'
+            detail_link = (f'<a class="work-detail" href="projects/{slug}/" '
+                           f'aria-label="{escape(text(row, "title"))} 상세 보기"></a>')
             if links:
-                attrs += ' data-linked'
-                buttons = f'<span class="link-buttons">{link_buttons(row, links, stretch=True)}</span>'
+                buttons = f'<span class="link-buttons">{link_buttons(row, links)}</span>'
         else:
             # Featured cards open the detail page; their link buttons sit beside the card link,
             # in the footer's right corner, because links cannot nest.
@@ -508,7 +507,7 @@ class Portfolio:
         flags = ' data-award="1"' if has_project_award(row) else ''
         if is_ai_challenge(row):
             flags += ' data-ai="1"'
-        return (f'<li class="work" data-slug="{slug}" data-index="{i}"{flags}><{tag} {attrs}>'
+        return (f'<li class="work" data-slug="{slug}" data-index="{i}"{flags}><{tag} {attrs}>{detail_link}'
                 f'<div class="work-cover">{pic}{badge}<h3>{e("title")}</h3></div>'
                 f'<div class="work-info">{"".join(info)}</div>{buttons}</{tag}>{card_links}</li>')
 
@@ -530,9 +529,8 @@ class Portfolio:
                 if not isinstance(screen, dict) or not text(screen, 'image'):
                     raise ValueError('스크린샷 이미지를 선택하세요.')
                 text(screen, 'caption')
-            contribution = project_contribution(row)  # Validate even projects without a detail page.
-            if row.get('feature'):
-                self.detail(row, 'projects', i, f'projects/{slug}/', contribution)
+            contribution = project_contribution(row)
+            self.detail(row, 'projects', i, f'projects/{slug}/', contribution)
             buckets[row.get('feature') or '0'].append((i, row))
 
         shelves = []

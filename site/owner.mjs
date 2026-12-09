@@ -380,14 +380,6 @@ export async function start(api){
   }
   function edit(key,i,focus=''){reset();const single=singleton(key);let fields=groups[key][1];
     const initial=single?model[key]:(model[key]||[])[i];const draft=structuredClone(initial??(fields?{}:''));
-    // Works outside the featured tiers have no detail page: the card shows a title and
-    // a one-line description and opens a single link (the existing play link, else the source).
-    const compact=key==='projects'&&i>=0&&!initial?.feature;
-    if(compact){
-      // Each filled link becomes its own button on the card: play first, then GitHub.
-      const pick=k=>fields.find(f=>f.key===k);
-      fields=[pick('title'),pick('cardDescription'),pick('teamSize'),{...pick('url'),label:'플레이 링크'},{...pick('source'),label:'GitHub 링크'},pick('award'),pick('aiChallenge'),pick('challenge')];
-    }
     let scalar=draft,focusTarget;const pending=new Map();const form=node('form');const err=node('p','','owner-status');err.setAttribute('role','alert');
     dialog.append(node('h2',groups[key][0]+(i<0?' 추가':' 편집')),form);form.addEventListener('input',()=>dirty=true);
     function fieldset(parent,row,defs,prefix=''){for(const f of defs){
@@ -506,7 +498,7 @@ export async function start(api){
     for(const [path,file] of pending){if(!refs.has(path))continue;total+=file.size;if(total>84*1024*1024)throw Error('한 번에 올리는 사진·영상은 총 84MB 이하로 나눠 저장하세요.');
       const content=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('파일 읽기 실패'));r.readAsDataURL(file);});uploads.push({path,content});}
     const saved=await call('/save',{version,data:next,uploads});version=saved.version;model=next;committed();
-    if(local){reloading=true;const target=detailSlug && !model.projects?.some(p=>p.slug===detailSlug&&p.feature)?'/':location.pathname+location.hash;location.replace(target);if(target===location.pathname+location.hash)location.reload();}
+    if(local){reloading=true;const target=detailSlug && !model.projects?.some(p=>p.slug===detailSlug)?'/':location.pathname+location.hash;location.replace(target);if(target===location.pathname+location.hash)location.reload();}
     else status.textContent='GitHub에 저장했습니다. 배포가 끝난 뒤 새로고침하면 공개 화면에 반영됩니다.';
   }
 }

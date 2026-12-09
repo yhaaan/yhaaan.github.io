@@ -11,10 +11,19 @@ class Elements(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.tags = []
+        self.open_links = 0
+        self.nested_links = False
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
+        if tag == 'a':
+            self.nested_links |= self.open_links > 0
+            self.open_links += 1
+
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self.open_links = max(0, self.open_links - 1)
 
     def attrs(self, tag):
         return [attrs for t, attrs in self.tags if t == tag]
@@ -36,7 +45,7 @@ class PortfolioTests(unittest.TestCase):
         data = json.loads((BASE / 'portfolio.json').read_text(encoding='utf-8'))
         build(data, self.out)
         for p in data.get('projects') or []:
-            self.assertEqual((self.out / 'projects' / p['slug'] / 'index.html').exists(), bool(p.get('feature')))
+            self.assertTrue((self.out / 'projects' / p['slug'] / 'index.html').exists())
         self.assertFalse((self.out / 'portfolio.json').exists())
         self.assertFalse((self.out / '.pages.yml').exists())
         self.assertFalse((self.out / 'owner.mjs').exists())
@@ -364,7 +373,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_invalid_team_size(self):
         p = self.data['projects'][0]
-        del p['feature']  # Validate counts even without a detail page.
+        del p['feature']  # Validate counts for lower-tier projects too.
         for bad in ('0', '-1', '1.5', '1e1', '3명', ' 3', '03', '1000', 3, None):
             with self.subTest(value=bad), self.assertRaisesRegex(ValueError, '제작 인원'):
                 p['teamSize'] = bad
@@ -379,7 +388,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_invalid_project_contribution(self):
         p = self.data['projects'][0]
-        del p['feature']  # Validation also applies to projects not currently showing a detail page.
+        del p['feature']  # Validation also applies to lower-tier projects.
         for bad in ('-1', '101', '1.5', '1e1', '30%', 30, None):
             for key, value in [('contribution', bad), ('contributionAreas', [{'title': '기획', 'value': bad}])]:
                 with self.subTest(key=key, bad=bad), self.assertRaisesRegex(ValueError, '기여도'):
@@ -391,7 +400,7 @@ class PortfolioTests(unittest.TestCase):
                 p['contributionAreas'] = areas
                 build(self.data, self.out)
 
-    def test_other_works_link_out_without_detail_pages(self):
+    def test_other_works_have_detail_links_and_independent_external_buttons(self):
         self.data['projects'] = [
             {'title': '플레이', 'slug': 'play', 'url': 'https://example.org/play', 'source': 'https://github.com/a/play'},
             {'title': '소스', 'slug': 'code', 'source': 'https://github.com/a/code'},
@@ -400,15 +409,20 @@ class PortfolioTests(unittest.TestCase):
         build(self.data, self.out)
         html = self.read()
         tiles = [(t, a) for t, a in Elements(html).tags if a.get('data-record') == 'projects']
+        self.assertFalse(Elements(html).nested_links)
         self.assertEqual([t for t, a in tiles], ['div', 'div', 'div'])  # Buttons inside, never nested links.
-        self.assertEqual(['data-linked' in a for t, a in tiles], [True, True, False])
+        details = [a for a in Elements(html).attrs('a') if a.get('class') == 'work-detail']
+        self.assertEqual([a['href'] for a in details],
+                         ['projects/play/', 'projects/code/', 'projects/none/'])
+        self.assertTrue(all(a.get('aria-label', '').endswith('상세 보기') for a in details))
         buttons = [a for a in Elements(html).attrs('a') if 'link-btn' in a.get('class', '')]
         self.assertEqual([(a['class'], a['data-link'], a['href']) for a in buttons], [
-            ('link-btn stretch', 'play', 'https://example.org/play'),
+            ('link-btn', 'play', 'https://example.org/play'),
             ('link-btn', 'source', 'https://github.com/a/play'),
-            ('link-btn stretch', 'source', 'https://github.com/a/code')])
+            ('link-btn', 'source', 'https://github.com/a/code')])
         self.assertTrue(all(a.get('rel') == 'noopener' and a.get('target') == '_blank' for a in buttons))
-        self.assertFalse((self.out / 'projects').exists())
+        for slug in ('play', 'code', 'none'):
+            self.assertTrue((self.out / 'projects' / slug / 'index.html').is_file())
         self.data['projects'][0]['url'] = 'http://example.org/play'
         with self.assertRaises(ValueError):
             build(self.data, Path(self.out.parent) / 'again')

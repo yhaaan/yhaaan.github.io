@@ -55,6 +55,8 @@
         frame.title = title;
         frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.allowFullscreen = true;
+        // YouTube requires the embedding site's origin to identify its player client.
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.src = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`;
         facade.replaceWith(frame);
         frame.focus();
@@ -140,11 +142,4 @@
   window.addEventListener('resize', schedule);
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
   schedule();
-  if ('IntersectionObserver' in window && !motion.matches) {
-    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('arrived'); reveal.unobserve(entry.target);
-    }));
-    document.querySelectorAll('.tile,.prose').forEach(el => reveal.observe(el));
-  }
 })();

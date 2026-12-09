@@ -2,7 +2,7 @@
   "profile": {
     "name": "김요한",
     "handle": "요한",
-    "intro": "AI와 함께 기획부터 구현까지, 끝까지 완성하는 게임 메이커",
+    "intro": "기획부터 구현까지 AI와 함께 완성합니다",
     "role": "AI Game Maker",
     "github": "https://github.com/yhaaan",
     "image": "/media/profile.jpg",
@@ -520,10 +520,54 @@
       "cardDescription": "선택지 탐험"
     },
     {
-      "sections": [],
-      "title": "몬스톤",
+      "sections": [
+        {
+          "title": "플레이 방식",
+          "text": "끊임없이 등장하는 몬스톤을 알까기 방식으로 밀어내는 전투가 중심입니다. 적이 몰려오는 방향을 살피며 화면의 몬스톤을 튕겨냅니다."
+        },
+        {
+          "title": "플랫폼",
+          "text": "메이플스토리 월드에서 공개한 1인 플레이 게임입니다. PC와 모바일을 지원하며, 한국어로 플레이할 수 있습니다."
+        },
+        {
+          "title": "캐릭터 선택과 웨이브 진행",
+          "style": "me",
+          "text": "· 캐릭터 선택 화면과 타이틀에서 게임 시작으로 이어지는 흐름을 구현했습니다.\n· 웨이브를 10단계까지 확장하고, 몬스터 재등장·웨이브 전환 시 체력 회복·배경 및 보스 진행을 연결했습니다."
+        },
+        {
+          "title": "기록과 리더보드",
+          "style": "me",
+          "text": "· 플레이 결과를 기록하고 순위를 조회하는 리더보드와 화면을 구현했습니다. 전체 순위와 개인 최고 기록을 저장하고 표시하는 흐름을 연결했습니다."
+        },
+        {
+          "title": "전투 조정과 출시 마무리",
+          "style": "me",
+          "text": "· 돌진·타격 관련 피해량과 스케일, 이펙트 방향을 조정하고 HUD·스킬 UI와 연결했습니다.\n· 타이틀과 플레이 배경음을 정리하고, 개발용 디버그 키가 공개 플레이 환경에서는 동작하지 않도록 구분했습니다."
+        }
+      ],
+      "title": "몬스톤 : 알까기 대전쟁",
       "slug": "monston",
-      "teamSize": "4"
+      "teamSize": "4",
+      "feature": "",
+      "category": "알까기 캐주얼 액션 · 메이플스토리 월드",
+      "cardDescription": "몬스터를 튕겨내는 알까기 액션",
+      "summary": "사방에서 몰려오는 몬스톤을 튕겨내고 밀어내며 싸우는 1인 캐주얼 액션 게임. PC와 모바일에서 플레이할 수 있습니다.",
+      "url": "https://maplestoryworlds.nexon.com/ko/play/932ca835460d49b58e84c1c4eb1d2b7e/badge",
+      "image": "/media/pic-b5f5ee79-07a8-587a-bfa9-7fb2f566d501.png",
+      "screens": [
+        {
+          "image": "/media/pic-fc7cc254-c6d1-5050-9e1f-8a474f903842.png"
+        },
+        {
+          "image": "/media/pic-8a047327-bc2a-5609-beac-feee91f50e1f.png"
+        },
+        {
+          "image": "/media/pic-0be417da-bb6d-538f-a2aa-01a645a3c071.png"
+        }
+      ],
+      "video": "https://www.youtube.com/watch?v=nyL_C6iG61M",
+      "videoAt": "1",
+      "role": "캐릭터 선택·웨이브 진행·리더보드 개발 / 전투 수치·연출 조정"
     },
     {
       "slug": "nara-price-quiz",
@@ -543,7 +587,7 @@
           "text": "· Claude Opus 5.5와 기능 개발 협업: Supabase 온라인 랭킹, 카카오·시스템 공유\n· 규칙 변경에 맞춘 게임 코드·서버 채점 SQL·게임 및 DB 테스트 수정\n· 배포 시 JS·CSS·데이터 주소에 커밋 버전을 붙이는 캐시 갱신 구현"
         },
         {
-          "title": "설계·검수",
+          "title": "규칙·기록 설계와 검수",
           "style": "me",
           "text": "· 시간 제한 모드를 문제 수 선택으로 바꾼 뒤, 104개 문제 중 10개를 무작위로 출제하는 방식으로 정리\n· 정답 허용 오차 ±10%, 추측 기회 3회와 회차별 점수 1,000·800·500점으로 규칙 조정\n· 첫 게임만 랭킹에 등록하던 방식을 매 게임 등록·기기별 최고 기록 보존으로 변경\n· 정답과 입력 금액을 나란히 표시하고 오차율을 보여주도록 개선"
         }
@@ -551,17 +595,42 @@
       "aiChallenge": "1",
       "challenge": "조달청 AI 공모전",
       "teamSize": "3",
-      "cardDescription": "가격 맞히기 웹게임"
+      "cardDescription": "가격 맞히기 웹게임",
+      "image": "/media/pic-72d35371-8232-55b0-a577-5961c7cb9aa7.jpg",
+      "screens": [
+        {
+          "image": "/media/pic-adc9e22b-b875-5437-9b62-2eefbb7380fd.jpg"
+        }
+      ],
+      "role": "게임 규칙 조정·Supabase 랭킹·결과 공유·배포 갱신 개발"
     },
     {
       "slug": "bbangtazia",
       "title": "빵타지아",
       "category": "2D 어드벤처 · Unity",
       "summary": "빵을 찾아 모험을 떠나는 2D 어드벤처 게임",
-      "url": "https://play.unity.com/ko/user/e8935228-3e56-486f-b673-03eb7fa772a9",
-      "sections": [],
+      "url": "https://play-prod.struckd.com/api/v1/games/game/34abaffa-7fbb-41f0-b496-9d22ad13cc49/build/latest/frame",
+      "sections": [
+        {
+          "title": "핵심 아이디어와 세계관",
+          "style": "me",
+          "text": "· 게임의 핵심 아이디어와 기본 세계관·스토리를 제안하고, 모험의 출발점이 되는 설정을 구상했습니다."
+        },
+        {
+          "title": "도감 시스템과 수집 연출",
+          "style": "me",
+          "text": "· 디저트 데이터와 도감 슬롯·미리보기·레시피 UI를 구현하고, 획득한 레시피의 데이터를 팝업 연출과 연결했습니다.\n· 도감 등급에 따라 슬롯 색과 등급 표시가 달라지도록 만들었습니다. 최상위 등급은 색이 순환하는 효과를 적용해 수집 결과를 구분할 수 있도록 했습니다.\n· 도감 획득 상태와 상세 정보 표시 오류를 수정하고, 레시피 획득 연출과 엔딩 진행을 연결했습니다."
+        },
+        {
+          "title": "맵 기믹과 플레이어 이동",
+          "style": "me",
+          "text": "· 얼음 지형의 미끄러짐과 이동 방향·충돌 처리를 구현·수정하고, 플레이어 이동을 맵 기믹과 연결했습니다.\n· 맵 사이 포털, 화면 페이드와 카메라 영역 전환을 연결하고, 맵 연결·레이어·튜토리얼 UI 관련 오류를 수정했습니다."
+        }
+      ],
       "teamSize": "3",
-      "cardDescription": "2D 어드벤처"
+      "cardDescription": "2D 어드벤처",
+      "image": "/media/pic-b494df33-acad-5371-8925-07cbdc7a18ef.jpg",
+      "role": "핵심 아이디어·세계관 기획 / 도감·등급 연출·맵 기믹·플레이어 이동 개발"
     },
     {
       "slug": "delivery",
@@ -569,9 +638,32 @@
       "category": "물리 기반 캐주얼 · Unity",
       "summary": "물리 엔진을 활용한 2D 캐주얼 게임",
       "url": "https://play.unity.com/ko/games/00e2249e-4dbf-493e-a4a2-7a969c76fabe/w06",
-      "sections": [],
+      "sections": [
+        {
+          "title": "POC에서 시작한 조작 방식",
+          "style": "me",
+          "text": "· 직접 만든 드론 조작 POC를 팀 프로젝트의 출발점으로 제안했습니다. 좌우 추진부에 각각 힘을 가하는 물리 조작을 구현했습니다.\n· WASD와 방향키를 양쪽 추진부에 나누어 연결하고, 힘을 가하는 방향과 크기·기체 반응을 조정했습니다."
+        },
+        {
+          "title": "물건의 무게와 운반 감각",
+          "style": "me",
+          "text": "· 힌지 조인트로 체인을 생성·연결하고, 여러 운반 오브젝트의 프리팹과 무게를 설정했습니다.\n· 기체와 체인의 물성, 물건별 무게를 반복 조정하며 물건을 운반할 때 느껴지는 조작감을 다듬었습니다."
+        },
+        {
+          "title": "캐릭터와 마무리 작업",
+          "style": "me",
+          "text": "· 기체의 표정 변화와 타이틀 시작 화면을 구현하고, 운반물·대사·스테이지 연결을 최종 조정했습니다."
+        }
+      ],
       "teamSize": "4",
-      "cardDescription": "물리 기반 캐주얼"
+      "cardDescription": "물리 기반 캐주얼",
+      "image": "/media/pic-adb3edf4-ef7e-5cd9-9ec5-a1c6669b6c82.jpg",
+      "screens": [
+        {
+          "image": "/media/pic-e881a9aa-5457-5bc1-b497-ded38e0d2bdb.jpg"
+        }
+      ],
+      "role": "POC 제안 · 드론 물리 조작·체인·운반물 무게·조작감 조정"
     },
     {
       "slug": "undead-samurai",
@@ -579,9 +671,27 @@
       "category": "보스전 소울라이크 · Unity",
       "summary": "보스를 격파하는 2D 소울라이크 게임",
       "url": "https://play.unity.com/ko/games/b818e27c-830c-45cd-83a9-9446f482a2b0/w05-undead-samurai",
-      "sections": [],
+      "sections": [
+        {
+          "title": "보스 공격 패턴",
+          "style": "me",
+          "text": "· 쿠나이 투사체의 생성·방향·이동·충돌 처리를 구현하고, 보스 애니메이션과 발사 타이밍을 연결했습니다.\n· 나선환의 충전·크기 변화·발사와 보스 돌진을 연결하고, 플레이어 위치를 기준으로 공격이 진행되도록 구현했습니다.\n· 보스 행동 그래프에 필요한 대상·방향·이동 관련 값을 연결하고, 애니메이션 상태와 공격 패턴의 연결을 수정했습니다."
+        },
+        {
+          "title": "카메라와 전투 연출",
+          "style": "me",
+          "text": "· 공격 패턴에 맞춰 Timeline 카메라 연출을 재생하는 흐름과 피격 시 카메라 효과를 추가했습니다.\n· 오프닝 장면과 사운드를 연결하고, 패턴·투사체·애니메이션 관련 오류를 수정했습니다."
+        }
+      ],
       "teamSize": "5",
-      "cardDescription": "보스전 소울라이크"
+      "cardDescription": "보스전 소울라이크",
+      "image": "/media/pic-de8adc06-5a82-557c-9c48-ba1627076820.jpg",
+      "screens": [
+        {
+          "image": "/media/pic-9edde6c8-7fed-5f07-a250-ba6644fd128b.jpg"
+        }
+      ],
+      "role": "보스 투사체 패턴·카메라·피격·오프닝 연출 개발"
     },
     {
       "slug": "surveillance",
@@ -589,9 +699,28 @@
       "category": "관찰 공포 · Unity",
       "summary": "관찰을 중심으로 진행하는 2D 공포 게임",
       "url": "https://play.unity.com/ko/games/4e5b793b-ef8e-4fa5-ac0d-8866b4ee8cdf/w04-surveillance",
-      "sections": [],
+      "sections": [
+        {
+          "title": "이상현상과 관찰 상태",
+          "style": "me",
+          "text": "· 방별 이상현상의 일반·이상·위험 상태와 전환 시간을 관리하는 기능을 구현했습니다. 상태별 이미지와 CCTV 번호를 데이터로 묶어 화면 표시와 연결했습니다.\n· 관찰 여부에 따른 예외 처리와 상태 초기화, 이상현상을 발생시켜 확인할 수 있는 디버그 UI를 만들었습니다."
+        },
+        {
+          "title": "퍼즐과 공간 상호작용",
+          "style": "me",
+          "text": "· 거울 조각 퍼즐의 배치 판정·진행 수 집계·초기화·완료 표시를 구현했습니다.\n· 책상 조명과 화면 전환을 연결하고, 다른 팀원이 만든 카메라·퍼즐 흐름과 맞물리는 부분을 통합·수정했습니다."
+        },
+        {
+          "title": "배터리와 플레이 피드백",
+          "style": "me",
+          "text": "· 배터리 소모·충전·잔량 표시·경고 UI를 구현하고, 변화한 전력 상태가 화면에 반영되도록 연결했습니다.\n· 퍼즐·조명 관련 수치와 버튼 표시를 조정하고, 최종 장면에서 발생한 연결 오류를 수정했습니다."
+        }
+      ],
       "teamSize": "4",
-      "cardDescription": "관찰 공포"
+      "cardDescription": "관찰 공포",
+      "image": "/media/pic-58d9b5df-8d42-5b5b-b704-3df1299fcf83.jpg",
+      "screens": [],
+      "role": "이상현상 상태 관리·CCTV 화면 연동·퍼즐·조명·배터리 개발"
     },
     {
       "slug": "only-fishing",
@@ -599,15 +728,56 @@
       "category": "낚시 도감 · Unity",
       "summary": "낚시 도감을 채워 가는 힐링 게임",
       "url": "https://play.unity.com/ko/games/d1051e6e-29a9-4fad-ae7b-49126165e07d/w02",
-      "sections": [],
+      "sections": [
+        {
+          "title": "낚시 조작과 성공 판정",
+          "style": "me",
+          "text": "· 마우스 입력으로 캐스팅의 힘을 조절하고, 입질 대기에서 낚시 미니게임·획득 결과로 이어지는 상태 전환을 구현했습니다.\n· 어종별 난이도를 물고기 움직임에 연결하고, 조작 바와 게이지의 증감을 통해 성공·실패를 판정하도록 만들었습니다.\n· 포획 성공 시 어종 정보와 신규 획득 표시, 효과음이 함께 나오도록 결과 화면을 연결했습니다."
+        },
+        {
+          "title": "어종·환경·도감",
+          "style": "me",
+          "text": "· 날짜·시간·계절·날씨의 흐름과 관련 UI를 구현하고, 어종별 정보를 확인할 수 있는 도감을 만들었습니다.\n· 어종별 포획 횟수와 날짜·계절을 저장해 다음 접속에서도 수집 진행을 이어갈 수 있도록 했습니다."
+        }
+      ],
       "teamSize": "1",
-      "cardDescription": "낚시 도감"
+      "cardDescription": "낚시 도감",
+      "image": "/media/pic-9b33c5a1-e7fa-5321-b25e-99378b72651a.jpg",
+      "screens": [],
+      "role": "1인 개발 · 낚시 조작·미니게임·어종 데이터·도감·저장 구현"
     },
     {
-      "sections": [],
+      "sections": [
+        {
+          "title": "플레이 흐름",
+          "text": "운세 카드를 선택해 시작 능력을 정하고, 맵을 이동하며 여러 색의 구슬을 수집합니다. 자동 공격과 마우스 방향으로 발사하는 USB 후크를 사용하며, 랜덤 박스로 능력을 강화합니다."
+        },
+        {
+          "title": "색으로 남기는 기억",
+          "text": "수집한 구슬은 RGB와 경험 점수로 쌓입니다. 흰색이나 순수한 빨강·초록·파랑에 가까운 RGB 조합, 검은 구슬의 점수에 따라 기억 등급이 달라집니다. 경험 점수가 1,000 이상이면 결과를 평가하고, 등급별 확률로 생성된 추억 구슬의 색·점수·날짜를 보관합니다."
+        },
+        {
+          "title": "플레이어 전투 구현",
+          "style": "me",
+          "text": "· 플레이어 이동·자동 공격과 USB 후크의 발사·적 부착·귀환 동작을 구현했습니다.\n· 후크가 적에게 붙어 있는 동안 피해를 주고, 적 처치나 부착 시간 종료 후 돌아오는 흐름을 만들었습니다.\n· 전투 데이터의 공격력·사거리·USB 개수를 조작 기능과 연결하고, 탄환 피해·발사 애니메이션·피격 효과와 관련 오류를 수정했습니다."
+        },
+        {
+          "title": "전투 UI와 시각 효과",
+          "style": "me",
+          "text": "· 전투 UI 개편과 타이틀 효과·초상화·포스트 프로세싱 작업을 진행했습니다. 타일맵과 화면 색을 조정하고 랜덤 박스 프리팹을 정리했습니다."
+        }
+      ],
       "title": "How Can Make Memories",
       "slug": "spartagamejam",
-      "teamSize": "5"
+      "teamSize": "5",
+      "feature": "",
+      "category": "RGB 수집 액션 · Unity",
+      "cardDescription": "색을 모아 기억을 만드는 액션",
+      "summary": "USB 후크와 자동 공격으로 색 구슬을 수집하고, 모은 RGB를 기억 구슬로 남기는 2D 액션 게임",
+      "source": "https://github.com/yhaaan/GameJam_VeriPeri",
+      "devPeriod": "2025.08.15 – 2025.08.17 (3일)",
+      "role": "플레이어 이동·자동 공격·USB 후크 개발 / 전투 UI·시각 효과 작업",
+      "image": "/media/pic-6028067e-31d0-5aac-b5fd-e38a29ae33ab.png"
     },
     {
       "slug": "dora",
@@ -617,12 +787,42 @@
       "source": "https://github.com/yhaaan/Dora",
       "sections": [
         {
-          "title": "역할",
-          "text": "프로그래밍, 일부 아트 작업, 기획"
+          "title": "수집·도감·인벤토리",
+          "style": "me",
+          "text": "· 아이템의 이름·등급·요정 종류·가격·도감 조각 수를 데이터로 구성하고, 인벤토리의 아이템 이동과 상세 정보 표시를 구현했습니다.\n· 수집한 아이템을 도감에 드래그해 등록하고, 필요한 조각 수에 따라 수집 진행도와 완성 상태가 바뀌도록 만들었습니다."
+        },
+        {
+          "title": "방치 수집과 성장",
+          "style": "me",
+          "text": "· 요정의 STR은 보관 슬롯, DEX는 수집 주기, INT는 아이템 등급 확률, LUK는 획득 수량에 연결했습니다. 능력치별 확률표·강화 비용과 강화 전후 비교 UI를 구현했습니다.\n· 요정별 자동 수집, 보관 한도에 따른 수집 중단, 수집물 수령과 아이템 판매·정화 상점을 연결했습니다."
+        },
+        {
+          "title": "저장과 복귀 처리",
+          "style": "me",
+          "text": "· 아이템·도감 진행도·요정 능력치·대화 진행·종료 시각을 저장하고 불러오는 기능을 만들었습니다. 3분 주기 자동 저장도 연결했습니다.\n· 재접속 시 지난 시간과 남은 수집 시간을 계산해 보관 한도 안에서 수집물을 복원하도록 구현했습니다."
         }
       ],
       "teamSize": "1",
-      "cardDescription": "방치형 수집"
+      "cardDescription": "방치형 수집",
+      "image": "/media/pic-c351829d-f869-4b62-9523-98562110df7b.png",
+      "screens": [
+        {
+          "image": "/media/pic-94e38690-23a1-46e6-b37d-7f64a1f047d8.png"
+        },
+        {
+          "image": "/media/pic-c5e0e03b-4790-4ca6-a5f1-f0fe39348706.png"
+        },
+        {
+          "image": "/media/pic-622395dd-956f-4d61-b03c-92e2230cffba.png"
+        },
+        {
+          "image": "/media/pic-d4a95ad9-cf31-4b77-b972-891850d9b404.png"
+        },
+        {
+          "image": "/media/pic-3aaf537f-617b-4505-b9f6-332f5e9069f1.png"
+        }
+      ],
+      "role": "1인 개발 · 기획·프로그래밍·일부 아트"
     }
   ],
   "experience": [

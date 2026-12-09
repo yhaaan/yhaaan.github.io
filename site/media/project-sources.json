@@ -1,0 +1,192 @@
+{
+  "images": [
+    {
+      "project": "monston",
+      "file": "/media/pic-b5f5ee79-07a8-587a-bfa9-7fb2f566d501.png",
+      "source": "https://mod-file.dn.nexoncdn.co.kr/game/932ca835460d49b58e84c1c4eb1d2b7e/20372100010209542_20260705112702298_1_feb10436-389f-4f34-bcef-0b94078e0aa4.png?s=892x500&t=crop&q=100&f=png"
+    },
+    {
+      "project": "monston",
+      "file": "/media/pic-fc7cc254-c6d1-5050-9e1f-8a474f903842.png",
+      "source": "https://mod-file.dn.nexoncdn.co.kr/game/932ca835460d49b58e84c1c4eb1d2b7e/20372100010209542_20260705113152442_1_b35a2602-f647-4aff-93bb-34098f82380a.png?s=892x500&t=crop&q=100&f=png"
+    },
+    {
+      "project": "monston",
+      "file": "/media/pic-8a047327-bc2a-5609-beac-feee91f50e1f.png",
+      "source": "https://mod-file.dn.nexoncdn.co.kr/game/932ca835460d49b58e84c1c4eb1d2b7e/20372100010209542_20260705113200821_1_c91d8c97-3376-4bc7-aca5-af1ca4a32344.png?s=892x500&t=crop&q=100&f=png"
+    },
+    {
+      "project": "monston",
+      "file": "/media/pic-0be417da-bb6d-538f-a2aa-01a645a3c071.png",
+      "source": "https://mod-file.dn.nexoncdn.co.kr/game/932ca835460d49b58e84c1c4eb1d2b7e/20372100010209542_20260705113220020_1_bcc033d1-c9e2-49e7-8ce5-ecee073a510f.png?s=892x500&t=crop&q=100&f=png"
+    },
+    {
+      "project": "spartagamejam",
+      "file": "/media/pic-6028067e-31d0-5aac-b5fd-e38a29ae33ab.png",
+      "source": "https://raw.githubusercontent.com/yhaaan/GameJam_VeriPeri/main/Assets/Sprites/title-logo.png"
+    },
+    {
+      "project": "nara-price-quiz",
+      "file": "/media/pic-72d35371-8232-55b0-a577-5961c7cb9aa7.jpg",
+      "source": "https://k56754665.github.io/nara-price-quiz/",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "nara-price-quiz"
+    },
+    {
+      "project": "nara-price-quiz",
+      "file": "/media/pic-adc9e22b-b875-5437-9b62-2eefbb7380fd.jpg",
+      "source": "https://k56754665.github.io/nara-price-quiz/",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "nara-price-quiz-gameplay"
+    },
+    {
+      "project": "delivery",
+      "file": "/media/pic-adb3edf4-ef7e-5cd9-9ec5-a1c6669b6c82.jpg",
+      "source": "https://play.unity.com/ko/games/00e2249e-4dbf-493e-a4a2-7a969c76fabe/w06",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "delivery"
+    },
+    {
+      "project": "delivery",
+      "file": "/media/pic-e881a9aa-5457-5bc1-b497-ded38e0d2bdb.jpg",
+      "source": "https://play.unity.com/ko/games/00e2249e-4dbf-493e-a4a2-7a969c76fabe/w06",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "delivery-gameplay"
+    },
+    {
+      "project": "undead-samurai",
+      "file": "/media/pic-de8adc06-5a82-557c-9c48-ba1627076820.jpg",
+      "source": "https://play.unity.com/ko/games/b818e27c-830c-45cd-83a9-9446f482a2b0/w05-undead-samurai",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "undead-samurai"
+    },
+    {
+      "project": "undead-samurai",
+      "file": "/media/pic-9edde6c8-7fed-5f07-a250-ba6644fd128b.jpg",
+      "source": "https://play.unity.com/ko/games/b818e27c-830c-45cd-83a9-9446f482a2b0/w05-undead-samurai",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "undead-samurai-gameplay"
+    },
+    {
+      "project": "surveillance",
+      "file": "/media/pic-58d9b5df-8d42-5b5b-b704-3df1299fcf83.jpg",
+      "source": "https://play.unity.com/ko/games/4e5b793b-ef8e-4fa5-ac0d-8866b4ee8cdf/w04-surveillance",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "surveillance"
+    },
+    {
+      "project": "only-fishing",
+      "file": "/media/pic-9b33c5a1-e7fa-5321-b25e-99378b72651a.jpg",
+      "source": "https://play.unity.com/ko/games/d1051e6e-29a9-4fad-ae7b-49126165e07d/w02",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "only-fishing"
+    },
+    {
+      "project": "bbangtazia",
+      "file": "/media/pic-b494df33-acad-5371-8925-07cbdc7a18ef.jpg",
+      "source": "https://play-prod.struckd.com/api/v1/games/game/34abaffa-7fbb-41f0-b496-9d22ad13cc49/build/latest/frame",
+      "kind": "browser-screenshot",
+      "capturedOn": "2026-12-09",
+      "view": "opening"
+    },
+    {
+      "project": "dora",
+      "file": "/media/pic-c351829d-f869-4b62-9523-98562110df7b.png",
+      "source": "user-provided screenshot: codex-clipboard-cb63b97b-e739-4bb4-adb0-4a588d2b272e.png",
+      "kind": "cropped-screenshot",
+      "crop": {
+        "x": 1,
+        "y": 31,
+        "width": 960,
+        "height": 540
+      }
+    },
+    {
+      "project": "dora",
+      "file": "/media/pic-94e38690-23a1-46e6-b37d-7f64a1f047d8.png",
+      "source": "user-provided screenshot: codex-clipboard-4fe14058-33a6-418e-bb81-2e9fe65ce465.png",
+      "kind": "cropped-screenshot",
+      "crop": {
+        "x": 1,
+        "y": 31,
+        "width": 960,
+        "height": 540
+      }
+    },
+    {
+      "project": "dora",
+      "file": "/media/pic-c5e0e03b-4790-4ca6-a5f1-f0fe39348706.png",
+      "source": "user-provided screenshot: codex-clipboard-723be1c6-833e-4875-ac0c-e54459c2f0c9.png",
+      "kind": "cropped-screenshot",
+      "crop": {
+        "x": 1,
+        "y": 31,
+        "width": 960,
+        "height": 540
+      }
+    },
+    {
+      "project": "dora",
+      "file": "/media/pic-622395dd-956f-4d61-b03c-92e2230cffba.png",
+      "source": "user-provided screenshot: codex-clipboard-7250d18f-29d5-44dd-8173-3e531635c0d2.png",
+      "kind": "cropped-screenshot",
+      "crop": {
+        "x": 1,
+        "y": 31,
+        "width": 960,
+        "height": 540
+      }
+    },
+    {
+      "project": "dora",
+      "file": "/media/pic-d4a95ad9-cf31-4b77-b972-891850d9b404.png",
+      "source": "user-provided screenshot: codex-clipboard-a543fabe-8bdd-4d67-8221-35bfba6cfbd8.png",
+      "kind": "cropped-screenshot",
+      "crop": {
+        "x": 1,
+        "y": 31,
+        "width": 960,
+        "height": 540
+      }
+    },
+    {
+      "project": "dora",
+      "file": "/media/pic-3aaf537f-617b-4505-b9f6-332f5e9069f1.png",
+      "source": "user-provided screenshot: codex-clipboard-1ecf42d4-d3fe-473e-96a1-cadba3b6f7d5.png",
+      "kind": "cropped-screenshot",
+      "crop": {
+        "x": 1,
+        "y": 31,
+        "width": 960,
+        "height": 540
+      }
+    }
+  ],
+  "videos": [
+    {
+      "project": "monston",
+      "url": "https://www.youtube.com/watch?v=nyL_C6iG61M",
+      "source": "https://maplestoryworlds.nexon.com/ko/play/932ca835460d49b58e84c1c4eb1d2b7e/badge"
+    }
+  ],
+  "contentSources": {
+    "monston": "https://maplestoryworlds.nexon.com/ko/play/932ca835460d49b58e84c1c4eb1d2b7e/badge",
+    "spartagamejam": {
+      "repository": "https://github.com/yhaaan/GameJam_VeriPeri",
+      "guide": "Assets/Prefabs/ReadMeCanvas.prefab",
+      "roleCommits": [
+        "1de115ba",
+        "54e7b632",
+        "67fd0a36"
+      ]
+    }
+  }
+}
